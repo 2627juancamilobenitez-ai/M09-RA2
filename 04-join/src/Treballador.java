@@ -20,6 +20,31 @@ public class Treballador extends Thread{
         rnd = new Random();
     }
 
+    public void cobra(){
+        float souMes = this.sou_anual_brut / 12.0f;
+
+        cobrat += souMes;
+    }
+
+    public void pagaImpostos(){
+        float souMes = this.sou_anual_brut /12.0f;
+        
+        float impostos = souMes * 0.24f;
+
+        cobrat -= impostos;
+
+    }
+
+    @Override 
+    public void run(){
+        for(int i = 0; i <= edat_fi_treball; i++){
+
+            
+
+        }
+    }
+
+
 
     
 }

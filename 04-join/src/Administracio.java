@@ -11,8 +11,42 @@ public class Administracio {
         }
 
     }
+
+    public void inicia(){
+
+        for(int i = 0; i < num_poblacio_activa; i++){
+            poblacio_activa[i].start();
+        }
+
+    }
+
+    public void espera(){
+        try{
+
+            for(int i = 0; i < num_poblacio_activa; i++){
+                poblacio_activa[i].join();
+            }
+
+        }catch(InterruptedException e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
     
-    
+    public void mostraEstadistiques(){
+        for(int i = 0; i < num_poblacio_activa; i++){
+            System.out.println(poblacio_activa[i].getName() + " -> edat: " + poblacio_activa[i].getEdat() + " / total: " + poblacio_activa[i].getCobrat());
+        }
+    }    
+
+    public static void main(String[] args) {
+        
+        Administracio admin = new Administracio();
+
+        admin.inicia();
+        admin.espera();
+        admin.mostraEstadistiques();
+
+    }
     
 
 }

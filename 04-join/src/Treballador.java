@@ -37,11 +37,23 @@ public class Treballador extends Thread{
 
     @Override 
     public void run(){
-        for(int i = 0; i <= edat_fi_treball; i++){
+        for(int i = edat_inici_treball; i <= edat_fi_treball; i++){
+            edat_actual = i;
 
-            
+            for(int j = 0; j < 12; j++){
+                cobra();
+                pagaImpostos();
+            }
 
         }
+    }
+
+    public int getEdat() {
+        return edat_actual;
+    }
+
+    public float getCobrat() {
+        return cobrat;
     }
 
 

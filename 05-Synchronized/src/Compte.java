@@ -8,7 +8,7 @@ public class Compte {
 
     }
 
-    public static Compte getInstancia(){
+    public static synchronized  Compte getInstancia(){
         if(instancia == null){
             instancia = new Compte();
         }
@@ -16,11 +16,11 @@ public class Compte {
         return instancia;
     }
 
-    public float getSaldo() {
+    public synchronized  float getSaldo() {
         return saldo;
     }
 
-    public void setSaldo(float saldo) {
+    public synchronized  void setSaldo(float saldo) {
         this.saldo = saldo;
     }
 

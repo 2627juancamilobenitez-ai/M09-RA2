@@ -10,7 +10,7 @@ public class Assistent extends Thread {
     @Override
     public void run() {
         while(true){
-            if(Math.random() < 0.5f){
+            if(Math.random() < 0.3f){
 
                 esdeveniment.ferReserva(this);
 

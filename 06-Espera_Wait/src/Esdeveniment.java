@@ -24,6 +24,8 @@ public class Esdeveniment{
             assistents.add(assistent);
             --placesDisponibles;
 
+            System.out.println(assistent.getName() + " Ha fet una reserva. Plaçes disponibles: " + placesDisponibles);
+
         } catch(InterruptedException e){
             Thread.currentThread().interrupt();
         }
@@ -36,6 +38,11 @@ public class Esdeveniment{
             assistents.remove(assistent);
             placesDisponibles++;
             notifyAll();
+
+            System.out.println(assistent.getName() + " Ha cancel·lat una reserva. Plaçes disponibles: " + placesDisponibles);
+
+        }else{
+            System.out.println(assistent.getName() + " No ha pogut cancel·lar una reserva inexistent. " + placesDisponibles);
         }
 
      

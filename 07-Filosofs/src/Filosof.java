@@ -50,11 +50,14 @@ public class Filosof extends Thread{
         if(!forquillaEsquerra.isEnUS()){
             
             forquillaEsquerra.setEnUS(true);
+            System.out.println("Filòsof: " + this.getName() + " agafa la forquilla esquerra " + this.getForquillaEsquerra().getNumero());
 
             if(!forquillaDreta.isEnUS()){
 
                 forquillaDreta.setEnUS(true);
                 
+                System.out.println("Filòsof: " + this.getName() + " agafa la forquilla dreta " + this.getForquillaDreta().getNumero());
+
                 System.out.println("Filòsof: " + this.getName() + " Menja");
 
                 int temps = rnd.nextInt(1001) + 1000;
@@ -67,13 +70,18 @@ public class Filosof extends Thread{
 
                 forquillaEsquerra.setEnUS(false);
                 forquillaDreta.setEnUS(false);
+
+                System.out.println("Filòsof: " + this.getName() + " ha acabat de menjar");
                 
                 this.gana = 0;
 
             } else {
 
                 forquillaEsquerra.setEnUS(false);
+                System.out.println("Filòsof: " + this.getName()+  " deixa l'esquerra(" + this.getForquillaEsquerra().getNumero() + ") i espera (dreta ocupada)");
                 gana++;
+
+                System.out.println("Filòsof: " + this.getName() + " gana=" + gana);
 
                 int temps = rnd.nextInt(501) + 500;
 

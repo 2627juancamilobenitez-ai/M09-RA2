@@ -86,8 +86,36 @@ public class Filosof extends Thread{
 
             }
 
+        }else{
+
+            gana++;
+
+            int temps = rnd.nextInt(501) + 500;
+
+            try{
+                Thread.sleep(temps);
+            }catch(InterruptedException e){
+                Thread.currentThread().interrupt();
+            }
+
         }
 
+    }
+
+    @Override
+    public void run(){
+        while(!isInterrupted()){
+
+            if(gana == 0){
+                pensar();
+            }
+
+            if(!isInterrupted()){
+                menjar();
+            }
+            
+
+        }
     }
     
 }
